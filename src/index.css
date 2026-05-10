@@ -1,111 +1,178 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
 }
 
 body {
-  margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: dodgerblue;
+    color: #ffffff;
+    transition: background-color 1.5s ease-in-out;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+body.night {
+    background-color: #0a1128;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.sky {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.day-night-switch {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.sun,
+.moon {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out;
+}
+
+.sun {
+    width: clamp(60px, 12vw, 120px);
+    height: clamp(60px, 12vw, 120px);
+    background-color: #fff44f;
+    transform: translate(-50%, 0);
+    opacity: 1;
+    box-shadow:
+            0 0 60px 20px rgba(255, 244, 79, 0.6),
+            0 0 100px 40px rgba(255, 200, 50, 0.4),
+            0 0 140px 60px rgba(255, 150, 50, 0.2);
+    animation: sun-pulse 3s ease-in-out infinite;
+}
+
+.sun.night {
+    transform: translate(-50%, -200%);
+    opacity: 0;
+}
+
+.sun.night,
+.moon:not(.night) {
+    pointer-events: none;
+}
+
+.moon {
+    width: clamp(50px, 10vw, 100px);
+    height: clamp(50px, 10vw, 100px);
+    background-color: #f4f1de;
+    box-shadow: inset -15px -10px 0 0 #c9c5a8;
+    transform: translate(-50%, -200%);
+    opacity: 0;
+}
+
+.moon.night {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+@keyframes sun-pulse {
+    0%, 100% {
+        box-shadow:
+                0 0 60px 20px rgba(255, 244, 79, 0.6),
+                0 0 100px 40px rgba(255, 200, 50, 0.4),
+                0 0 140px 60px rgba(255, 150, 50, 0.2);
+    }
+    50% {
+        box-shadow:
+                0 0 80px 30px rgba(255, 244, 79, 0.7),
+                0 0 130px 60px rgba(255, 200, 50, 0.5),
+                0 0 180px 80px rgba(255, 150, 50, 0.3);
+    }
+}
+
+.moon {
+    width: clamp(50px, 10vw, 100px);
+    height: clamp(50px, 10vw, 100px);
+    background-color: #f4f1de;
+    box-shadow: inset -15px -10px 0 0 #c9c5a8;
+    opacity: 0;
+}
+
+.moon.night {
+    opacity: 1;
+}
+
+body.night::before,
+body.night::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+body.night::before {
+    background-image:
+            radial-gradient(2px 2px at 20% 30%, white, transparent),
+            radial-gradient(1px 1px at 60% 20%, white, transparent),
+            radial-gradient(2px 2px at 30% 80%, white, transparent),
+            radial-gradient(1px 1px at 15% 60%, white, transparent);
+    animation: twinkle-1 3s ease-in-out infinite;
+}
+
+body.night::after {
+    background-image:
+            radial-gradient(1px 1px at 40% 70%, white, transparent),
+            radial-gradient(1px 1px at 80% 50%, white, transparent),
+            radial-gradient(1px 1px at 70% 40%, white, transparent),
+            radial-gradient(2px 2px at 90% 25%, white, transparent);
+    animation: twinkle-2 4s ease-in-out infinite;
+}
+
+@keyframes twinkle-1 {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes twinkle-2 {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.shooting-star {
+    position: absolute;
+    top: 10%;
+    left: -10%;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, white);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.night .shooting-star {
+    animation: shooting-star 5s linear infinite;
+}
+
+@keyframes shooting-star {
+    0% {
+        transform: translate(0, 0) rotate(20deg);
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    20% {
+        transform: translate(120vw, 60vh) rotate(20deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(120vw, 60vh) rotate(20deg);
+        opacity: 0;
+    }
 }
